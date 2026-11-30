@@ -90,7 +90,7 @@ function showPage() {
   document.querySelectorAll('.page').forEach(item => { item.hidden = item !== selected; });
   const active = selected.dataset.parent || selected.id;
   document.querySelectorAll('nav a').forEach(link => { const isActive = link.dataset.page === active; link.classList.toggle('active', isActive); if (isActive) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current'); });
-  document.title = selected.id === 'home' ? '기록' : `${selected.querySelector('h1').textContent} — 기록`;
+  document.title = selected.id === 'home' ? 'LEE JH | Mylog' : `${selected.id === 'about' ? 'Resume' : selected.querySelector('h1').textContent} | Mylog`;
   window.scrollTo(0, 0);
   applySidebarDefault();
 }
